@@ -12,7 +12,6 @@ Galactic query rank K + 1 at ring degree n; lower bound 2 log2 R as in crossover
 Baseline: primal uSVP, core-SVP, with the secret rescaled by nu = sigma_e/sigma_s.
 """
 import math, sys
-sys.path.insert(0, "/home/claude/crossover")
 from crossover_v2 import is_prime, order_mod_pow2, log2_delta, log2_rank_v2
 
 ML_DSA = {"ML-DSA-44": (4, 4, 2), "ML-DSA-65": (6, 5, 4), "ML-DSA-87": (8, 7, 2)}  # (rows k, cols l, eta)

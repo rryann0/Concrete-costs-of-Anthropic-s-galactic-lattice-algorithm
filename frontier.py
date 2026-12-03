@@ -13,7 +13,6 @@ Below the frontier, every instance Theorem C covers is cheaper for lattice reduc
 galactic algorithm's guaranteed minimum cost.
 """
 import math, sys
-sys.path.insert(0, "/home/claude/crossover")
 from crossover_v2 import is_prime, order_mod_pow2, log2_delta, log2_rank_v2
 
 def primal_beta_sigma(n, d, sigma, q):
