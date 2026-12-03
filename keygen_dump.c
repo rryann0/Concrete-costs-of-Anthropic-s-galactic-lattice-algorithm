@@ -20,7 +20,8 @@ int main(int argc, char **argv) {
     int8_t f[1024], g[1024], F[1024];
     uint16_t h[1024];
     for (long i = 0; i < count; i++) {
-        /* deterministic, reproducible seeding: SHAKE256("falcon-cor13.8" || logn || 8-byte index) */
+        /* deterministic seeding: SHAKE256 of the 24-byte seed
+           "falcon-cor13.8" (14 bytes) || 0x00 || logn (1 byte) || index (8 bytes, little-endian) */
         unsigned char seed[24] = "falcon-cor13.8";
         inner_shake256_context rng;
         seed[15] = (unsigned char)LOGN;

@@ -34,7 +34,9 @@ python3 modulus_check.py
 python3 falcon_filters.py 200000
 ```
 
-Genuine Falcon keys (key `i` is seeded by SHAKE256("falcon-cor13.8" || logn || i), so reruns are identical):
+Genuine Falcon keys. Key `i` is generated from SHAKE256 of a 24-byte seed: the 14 ASCII bytes
+`falcon-cor13.8`, one zero byte, one byte logn (9 or 10), then `i` as 8 bytes little-endian. Reruns are
+therefore identical, and `key92.bin` below hashes to the SHA-256 prefix given for key 92 in the note:
 
 ```sh
 git clone https://github.com/PQClean/PQClean.git && git -C PQClean checkout 0586a824fc0d49df0b6b6e9179d8d15d06d0974f
