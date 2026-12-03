@@ -26,7 +26,6 @@ Lattice reduction: primal core-SVP 0.265*beta (model beta from the earlier scrip
 model-free ceiling 0.265 * (full embedding dimension), since beta never exceeds it.
 """
 import math, sys
-sys.path.insert(0, "/home/claude/crossover")
 import crossover_v2 as kem
 import frontier as glob
 import mldsa as dsa
