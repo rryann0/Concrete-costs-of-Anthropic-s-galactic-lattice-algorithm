@@ -20,6 +20,8 @@ Requires Python 3 with numpy; the Falcon key generator needs gcc and a checkout 
 | `falcon_realkeys.py` | Share of genuine keys meeting Corollary 13.8; exact integer field norms near the threshold |
 | `falcon_witness.py` | Explicit qualifying keys (by index), checked with exact integer arithmetic |
 | `falcon_filters.py` | Separate effect of Falcon's two norm checks |
+| `trace_patch.py`, `keygen_trace.c` | The same key generation with every candidate traced: the check that rejected it, the NTRUSolve step that failed, and Corollary 13.8's statistic |
+| `falcon_gap.py` | Share of traced candidates meeting Corollary 13.8 after each check, and among the pairs rejected after both norm checks |
 | `falcon_sim.py`, `falcon_sim2.py`, `falcon_check.py` | First-draft simulation of norm-accepted pairs |
 
 `crossover.py`, `layers.py`, `ntru_layers.py` and `bigq_check.py` belong to earlier drafts and are superseded.
@@ -51,4 +53,21 @@ done
 python3 falcon_realkeys.py keys9.bin keys10.bin
 python3 falcon_witness.py keys9.bin keys10.bin
 ./keygen_9 1 92 > key92.bin        # any single key, regenerated from its index alone
+```
+
+Every candidate traced. `trace_patch.py` writes a copy of PQClean's `keygen.c` that reports each candidate
+pair, and the hooks leave the random stream alone, so the accepted keys are exactly the keys above
+(`falcon_gap.py` checks this):
+
+```sh
+for L in 9 10; do
+  D=$P/crypto_sign/falcon-$((L == 9 ? 512 : 1024))/clean
+  python3 trace_patch.py $P $L keygen_traced_$L.c
+  gcc -O3 -DLOGN=$L -I$D -I$P/common keygen_trace.c keygen_traced_$L.c $D/fft.c $D/fpr.c $D/codec.c \
+      $D/common.c $D/rng.c $D/sign.c $D/vrfy.c $P/common/fips202.c $P/common/randombytes.c -o trace_$L -lm
+done
+./trace_9 60000 0 tr9               # about 13 ms per key; writes tr9.rec and tr9.dump
+./trace_10 25000 0 tr10             # about 37 ms per key
+python3 falcon_gap.py 9 keys9.bin tr9
+python3 falcon_gap.py 10 keys10.bin tr10
 ```
